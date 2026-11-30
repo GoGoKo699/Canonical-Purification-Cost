@@ -2,7 +2,7 @@
 
 Two sources supply independent samples of an unknown mixed state and its complex conjugate. The task is to assemble a specified pure state whose two marginals are those source states. The distinction between having the right marginals and having the required coherence is the starting point of this guide.
 
-The [model](../science/model.md) gives the source and output promises. The [exact pure frontier](../science/exact_frontier.md) determines optimal heralded success under separate pure-copy caps; the [mixed frontier](../science/mixed_frontier.md) counts the actual mixed samples. The robust total-copy theorem additionally permits approximate output. The [milestone map](milestones.md) connects its prerequisites and proof into a common reading route. This page translates the selected textbook into the project's notation and identifies the additional arguments supplied by the scientific pages.
+The [model](../science/model.md) gives the source and output promises. The [exact pure frontier](../science/exact_frontier.md) determines optimal heralded success under separate pure-copy caps; the [mixed frontier](../science/mixed_frontier.md) counts the actual mixed samples. The robust total-copy theorem additionally permits approximate output. The unequal approximate theorem keeps the positive pure caps separate and identifies their necessary and sufficient product scale. The [milestone map](milestones.md) connects its prerequisites and proof into a common reading route. This page translates the selected textbook into the project's notation and identifies the additional arguments supplied by the scientific pages.
 
 ## Selected educational anchor
 
@@ -92,6 +92,7 @@ The resource count is an additional operational assumption. The exact frontier a
 | Model | Hard budget on every branch | Performance quantity |
 |---|---|---|
 | Pure signals | At most $`n`$ specimens of $`\psi`$ and $`m`$ of $`\psi^*`$ | Best worst-case exact heralded success $`q_d^*(n,m)`$ |
+| Positive pure supplies, approximate output | $`n,m\ge1`$ separate pure caps | Fixed useful fidelity and success require a product of order $`d`$; a sufficiently large constant multiple suffices with deterministic joint return |
 | Independent mixed samples | At most $`A`$ requests for $`\rho_\psi`$ and $`B`$ for $`\rho_\psi^*`$ | Best worst-case exact heralded success $`Q_d^*(A,B)`$ |
 | Total mixed-copy theorem | At most $`t`$ requests across both streams | Fixed conditional fidelity and success, or fixed deterministic fidelity |
 
@@ -229,7 +230,7 @@ The [access comparison](../science/access_comparison.md) separately assumes phys
 
 The [pure joint-return proof](../science/exact_joint_return.md) includes all unused pure specimens in the target. The rank-one Kraus condition from Watrous §2.2.2 now constrains every returned register. In homogeneous coordinates the joint target and the accepted amplitudes have the same bidegree. Their coordinate ratios force each successful map to be a constant multiple of the contraction and extraction map $`W`$. The occupation norm on the symmetric spaces of §7.1.1 determines how much that map can be scaled. For two specimens per stream in signal dimension two, exact return gives success $`4/5`$, while the target-only optimum is $`12/13`$.
 
-For approximate joint return, use the polar isometry of $`W`$ and Watrous §3.2 to evaluate squared fidelity with the full product. The proof computes the first two moments of $`W^\dagger W`$ on the promised input and bounds the overlap by Hölder's inequality. The sufficient allocation scales with $`nm`$, and the optimal approximate allocation law remains open.
+For approximate joint return, use the polar isometry of $`W`$ and Watrous §3.2 to evaluate squared fidelity with the full product. The proof computes the first two moments of $`W^\dagger W`$ on the promised input and bounds the overlap by Hölder's inequality. The [unequal approximate converse](../science/approximate_allocation.md) proves that this product scale is necessary at fixed useful performance for positive pure pools, even if only the target is tested. Its proof uses the Stinespring and Haar foundations already listed above, plus the charged Jacobi kernels supplied by the project. The input tensor kernel has phase factor $`s^{n-m}`$, whereas the projection kernel acting on amplitudes has $`\overline{s}^{n-m}`$. Their product in the trace gives the radial weight $`t^{n-m}`$. Complex conjugation exchanges the nonzero-charge spaces and must not be treated as preserving one of them. The exact finite-fidelity curve and high-fidelity dependence remain open.
 
 [Quantum Program Composition](https://github.com/GoGoKo699/Quantum-Program-Composition/blob/main/science/exact_joint_return.md) supplies the polar method and a parallel exact-return optimum for unitary Choi specimens. [Quantum Multicopy Teleportation](https://github.com/GoGoKo699/Quantum-Multicopy-Teleportation/blob/main/science/exact-return.md) evaluates the same norm on an ordered port space and proves a local exact-return theorem. Watrous §6.3.1 supplies the Bell-teleportation foundation for the comparison.
 
@@ -237,7 +238,7 @@ The [related-work account](../references/RELATED_WORK.md) credits the inherited 
 
 ## Reading route
 
-The [30-milestone map](milestones.md) gives the project's connected understanding targets and source pointers. For the exact route, begin with the [model](../science/model.md), then read the [pure frontier](../science/exact_frontier.md) and [mixed frontier](../science/mixed_frontier.md). For the robust total-copy route, follow the [balanced construction](../science/construction.md) and [converse](../science/converse.md), opening [harmonic_analysis.md](../science/harmonic_analysis.md) for their shared identities. The [verification guide](../verification/README.md) gives reproducible finite checks and explains their scope alongside the analytical proofs.
+The [30-milestone map](milestones.md) gives the project's connected understanding targets and source pointers. For the exact route, begin with the [model](../science/model.md), then read the [pure frontier](../science/exact_frontier.md) and [mixed frontier](../science/mixed_frontier.md). For unequal approximate performance, read [approximate_allocation.md](../science/approximate_allocation.md), then the joint-return polar construction. Its product corollary requires $`n,m\ge1`$; a zero pure pool has its own finite converse boundary. For the robust total-copy route, follow the [balanced construction](../science/construction.md) and [converse](../science/converse.md), opening [harmonic_analysis.md](../science/harmonic_analysis.md) for their shared identities. The [verification guide](../verification/README.md) gives reproducible finite checks and explains their scope alongside the analytical proofs.
 
 [Watrous]: https://jhwatrous.github.io/TQI.pdf
 [Watrous-author]: https://jhwatrous.github.io/books-and-courses.html

@@ -22,6 +22,7 @@ Independent copies of $`\rho_\psi`$ and $`\rho_\psi^*`$ require and suffice with
 | $`n`$ pure state copies and one conjugate copy, exact heralding | Sharp optimum $`q_d^*(n,1)=2n/(d+2n-1)`$ |
 | Arbitrary pure hard allocation $`(n,m)`$, exact heralding | Attained finite LP with $`\min(n,m)`$ variables |
 | Pure supplies with exact return of all unused specimens | Sharp heralded success $`2M/(d+2M-1)`$, with $`M=\max(n,m)`$ |
+| Positive unequal pure supplies, fixed useful approximate fidelity and success | Necessary product $`nm=\Omega(d)`$; a sufficiently large constant multiple of $`d`$ suffices even with deterministic joint return |
 | Pure supplies with deterministic approximate joint return | Global squared fidelity at least $`nm/[nm+(d-1)/4]`$ |
 | Mixed hard separate caps $`(A,B)`$, exact heralding | Exact binomial average $`Q_d^*(A,B)=\mathbb E[q_d^*(K,L)]`$ |
 | Matched purification/conjugate pair with environment dimension two | Two source preparations give the exact target with probability $`1/4`$ |
@@ -32,7 +33,7 @@ The comparison shows what is lost when the purifying registers are discarded. Bo
 
 The [exact unequal-budget frontier](science/exact_frontier.md) uses polynomial rigidity and charged harmonic kernels to cover arbitrary processors. It gives $`q_2^*(2,2)=12/13`$, improving the simple balanced residual-projection filter's $`1/2`$ success at that allocation. The [mixed-source frontier](science/mixed_frontier.md) counts every requested specimen, with independent signal counts $`K\sim\mathrm{Bin}(A,1/2)`$ and $`L\sim\mathrm{Bin}(B,1/2)`$. One conjugate mixed specimen imposes success at most $`1/2`$, however large the other supply.
 
-The mixed frontier concerns separate hard caps with total maximum $`A+B`$. The [pure joint-return results](science/exact_joint_return.md) quantify the effect of preserving the unused specimens. Exact return requires order $`d`$ total pure specimens for fixed positive success. Deterministic approximate joint return is possible with balanced supplies of order $`\sqrt d`$ at fixed fidelity. The optimal approximate allocation law remains open.
+The mixed frontier concerns separate hard caps with total maximum $`A+B`$. The [pure joint-return results](science/exact_joint_return.md) quantify the effect of preserving the unused specimens. Exact return requires order $`d`$ total pure specimens for fixed positive success. Deterministic approximate joint return is possible with balanced supplies of order $`\sqrt d`$ at fixed fidelity. The [unequal approximate converse](science/approximate_allocation.md) proves that, for positive pure supplies, a fixed squared fidelity above $`1/2`$ at fixed positive success requires $`nm=\Omega(d)`$. The polar construction meets this product threshold even when every unused pure specimen is returned in the global fidelity test. The exact optimal finite-fidelity curve remains open.
 
 ## Sister relationship
 
@@ -50,7 +51,8 @@ Start with the [model and theorem](science/model.md). The [science guide](scienc
 | How do hard mixed-source caps enter the exact frontier? | [Lossless extraction and binomial frontier](science/mixed_frontier.md) |
 | How does the protocol reach the square-root scale? | [Exact construction and finite copy budget](science/construction.md) |
 | Which symmetry identities control the bound? | [Projective harmonics](science/harmonic_analysis.md) |
-| Why can arbitrary approximate processors do no better? | [Converse](science/converse.md) |
+| What approximate performance is possible with unequal pure supplies? | [Unequal approximate converse and matching product threshold](science/approximate_allocation.md) |
+| Why can arbitrary approximate processors do no better at a smaller total budget? | [Balanced converse](science/converse.md) |
 | What does a matched purification pair provide? | [Access comparison](science/access_comparison.md) |
 | How does this relate to existing purification and program results? | [Related work](references/RELATED_WORK.md) |
 
@@ -66,7 +68,7 @@ The [verification guide](verification/README.md) specifies the environment, comm
 
 The known reference direction, flat rank-two spectrum and fixed conjugation basis are part of the model. The constant-cost comparison supplies an exactly conjugate-correlated pair with a known constant environmental dimension. Arbitrary purifications with unrelated gauges do not provide that resource. The result concerns producing a quantum state; no decision-query separation is claimed.
 
-The upper bounds and optimal filters are information theoretic. The exact unequal-allocation LP is established, while an elementary all-allocation formula, efficient gate synthesis, general-rank preparation and sharp approximate-fidelity allocation laws remain open. [Related work](references/RELATED_WORK.md) credits the existing random-purification, superposition and mixed-tensor methods that inform the proof.
+The upper bounds and optimal filters are information theoretic. The exact unequal-allocation LP and the positive-pool approximate product threshold are established. An elementary exact all-allocation formula, efficient gate synthesis, general-rank preparation and the optimal finite- or high-fidelity allocation curve remain open. The approximate product threshold assumes both pure pools are nonempty; the finite converse also treats a missing stream without imposing a product impossibility there. [Related work](references/RELATED_WORK.md) credits the existing random-purification, superposition and mixed-tensor methods that inform the proof.
 
 ## Purpose and contact
 

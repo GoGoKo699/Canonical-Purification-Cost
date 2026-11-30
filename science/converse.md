@@ -4,6 +4,8 @@ Preparing the canonical purification of the promised rank-two state with squared
 
 The input and output promises are given in [model.md](model.md). All harmonic identities used here are proved in [harmonic_analysis.md](harmonic_analysis.md). The matching upper bound is in [construction.md](construction.md), and the constant-size matched-purification resource is treated separately in [access_comparison.md](access_comparison.md). See [RELATED_WORK.md](../references/RELATED_WORK.md) for comparisons with earlier purification and superposition results.
 
+The [unequal approximate converse](approximate_allocation.md) extends this finite inequality directly to separate pure caps, keeping their phase charge and proving a necessary and sufficient positive-pool product threshold when combined with the polar joint-return construction. This page retains the balanced formulation used for the adaptive total-copy reduction.
+
 The [exact allocation converse](exact_frontier.md) additionally exploits rank-one accepted output and gives a sharp finite LP for separate pure caps. The proof below retains its broader approximate-output hypotheses and establishes the total-copy lower bound; the exact theorem is not substituted for this argument.
 
 ## 1. Target, success probability, and fidelity

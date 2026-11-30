@@ -2,6 +2,8 @@
 
 The balanced input $`\psi^{\otimes N}\otimes(\psi^*)^{\otimes N}`$ has an orthogonal decomposition into complex-projective harmonics. This account derives the decomposition, its normalization, and the multiplication estimate used in the [converse](converse.md). It also identifies the traceless projector used in the [construction](construction.md).
 
+The [charged extension](approximate_allocation.md#charged-amplitude-spaces) treats unequal supplies and distinguishes the tensor Gram kernel from its conjugate amplitude projection kernel. Complex conjugation preserves each harmonic space on this page because its charge is zero; at nonzero charge the two spaces must be kept distinct.
+
 The operational promises are specified in the [model](model.md), and the purification-source comparison is in [access_comparison.md](access_comparison.md). Connections with earlier work are collected in [RELATED_WORK.md](../references/RELATED_WORK.md).
 
 ## 1. Conventions and the polynomial realization

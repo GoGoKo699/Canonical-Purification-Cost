@@ -36,7 +36,7 @@ q_d^*(n,0)=q_d^*(0,m)=0,
 q_d^*(n,1)=q_d^*(1,n)=\frac{2n}{d+2n-1}\quad(n\ge1).
 ```
 
-For every positive allocation, the [finite LP below](#the-exact-allocation-lp) gives the exact optimum. It has $`\min(n,m)`$ variables and an explicit physical realization for every feasible point. No elementary closed formula for all allocations is asserted. The proposed interpretation that a copy product of order $`d`$ controls a specified constant-success regime remains a separate conjecture; it is not a premise of the LP, a product-only mixed-source theorem, or a law for approximate output.
+For every positive allocation, the [finite LP below](#the-exact-allocation-lp) gives the exact optimum. It has $`\min(n,m)`$ variables and an explicit physical realization for every feasible point. No elementary closed formula for all allocations is asserted. The [separate approximate theorem](approximate_allocation.md) proves a constant-performance product threshold for positive pure pools by a robust charged coherence bound. It is not a premise or an exact-output consequence of this LP, and does not provide a product-only mixed-source frontier.
 
 ## The pure n-by-one filter is contractive
 
@@ -397,7 +397,7 @@ For $`n\ge m`$, the last step uses
 \le\frac{nm}{d+n-1}.
 ```
 
-This exact-output converse does not imply an approximate-fidelity product law.
+This exact-output converse does not imply an approximate-fidelity product law. That conclusion for positive pure pools follows from the [separate charged approximate converse](approximate_allocation.md).
 
 For $`d=2,n=m=2`$, the input weights are $`p=(1/3,1/2,1/6)`$. The LP is
 

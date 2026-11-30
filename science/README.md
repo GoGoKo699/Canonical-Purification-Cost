@@ -10,6 +10,8 @@ The [mixed-source frontier](mixed_frontier.md) proves that measuring known occup
 
 The [pure joint-return frontier](exact_joint_return.md) adds the unused specimens to the target. Exact return fixes the success map up to scalar normalization and raises the fixed-success total pure-copy cost to order $`d`$. Polar normalization gives deterministic approximate joint return with balanced supplies of order $`\sqrt d`$ and links the result to program composition and multicopy teleportation.
 
+The [unequal approximate theorem](approximate_allocation.md) extends the robust coherence bound to charged amplitude spaces. It proves that positive pure caps must satisfy $`nm=\Omega(d)`$ for any fixed improvement above squared fidelity $`1/2`$ at fixed positive success. The polar joint-return construction meets that threshold. Its proof explicitly distinguishes the tensor Gram kernel from the conjugate function projection kernel, including a missing-stream boundary outside the product corollary.
+
 ## Total-copy and access-comparison route
 
 1. [Model and theorem](model.md) fixes the promised state family, target, squared-fidelity convention, success instrument and hard total-copy budget. It separates the exact per-stream frontier from the approximate total-copy theorem and states the source promises.
