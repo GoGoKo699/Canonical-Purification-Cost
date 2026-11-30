@@ -53,7 +53,7 @@ The mixed checks compare 15 finite one-conjugate hard-cap values against the exa
 Q_2^*(2,2)=\frac{331}{780}.
 ```
 
-The exact value follows from occupancy weights multiplying $`q_2^*(1,1)=2/3`$, $`q_2^*(2,1)=q_2^*(1,2)=4/5`$ and $`q_2^*(2,2)=12/13`$. These tests check finite accounting, not a broader product conjecture.
+The exact value follows from occupancy weights multiplying $`q_2^*(1,1)=2/3`$, $`q_2^*(2,1)=q_2^*(1,2)=4/5`$ and $`q_2^*(2,2)=12/13`$. These tests check the exact finite accounting. The separate charged approximate converse has its own checks below.
 
 The second command independently builds the full n-by-one success operation at $`d=2,3,4`$ and $`n=1,2,3`$, tests the contraction identity and target factorization on seeded complex inputs, and checks the nontrivial $`d=2,n=m=2`$ residual operator. In that example the success effect has eigenvalues $`7/13`$ five times and $`1`$ four times; its exact target success is $`12/13`$. Reports are stored in [exact_frontier.json](results/exact_frontier.json) and [pure_filter.json](results/pure_filter.json).
 
@@ -65,7 +65,7 @@ Individual allocations can be evaluated without the full suite:
 
 The mixed option interprets n and m as separate mixed-source request caps. Its floating-point binomial transform uses the pure LP for every observed signal count; at one conjugate mixed specimen it additionally reports the exact rational formula. It includes zero-signal sectors, every vacuum outcome and failed filters. It does not simulate a stricter simultaneous total cap or replace hard caps by expected waiting costs.
 
-The analytic rigidity, kernel-positivity and occupancy proofs establish the all-dimensional arbitrary-processor theorem. These finite calculations test normalization, coefficients, physical realization and counting. They do not certify gate-efficient implementation, literature priority, a closed elementary optimum, the broad $`nm`$-of-order-$`d`$ conjecture or an approximate-fidelity product law.
+The analytic rigidity, kernel-positivity and occupancy proofs establish the all-dimensional arbitrary-processor theorem. These finite calculations test normalization, coefficients, physical realization and counting. They do not certify gate-efficient implementation, literature priority, a closed elementary optimum or the approximate converse. The positive-pure-pool product threshold follows from its separate analytical proof and the existing polar upper bound.
 
 ## Joint-return checks
 
@@ -76,6 +76,24 @@ OPENBLAS_NUM_THREADS=1 python3 verification/check_joint_return.py
 ```
 
 The script builds the contraction and extraction maps in normalized occupation bases for seven pure allocations. It checks the exact success effect and the full target with returned specimens on seeded complex inputs. It also diagonalizes the Gram operator, checks the moments of the polar construction and evaluates the squared fidelity of its output. The [joint-return proof](../science/exact_joint_return.md) supplies the arbitrary-processor converse and the dimension-uniform guarantee.
+
+## Unequal approximate converse
+
+From the repository root, run:
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 verification/check_unequal_converse.py
+```
+
+The script writes [unequal_converse.json](results/unequal_converse.json). It computes complex-sphere monomial moments directly from the exact factorial Haar identity, then uses floating-point linear algebra to project multiplication by every $`\psi_i\overline\psi_j`$ onto the full available amplitude space. It does not use a Jacobi recurrence to calculate that projection. The Laplacian kernel selects the entire top harmonic sector, so the comparison tests its complete retained-norm operator rather than only one chosen harmonic.
+
+The default run checks 14 complete harmonic sectors, including both imbalance orientations, balanced supplies and zero-stream boundaries. Independent occupation-space contraction kernels test the top input weight on three seeded complex states per case. The largest harmonic or top-weight residual in the stored run is below $`4.8\times10^{-15}`$.
+
+A further 28 physical success maps test the finite inequality using direct Haar integration of their probabilities and target overlaps: seeded arbitrary one- and three-Kraus maps, exact contraction/extraction filters, and deterministic polar processors. Their complete success effects are checked for contractivity. Exact filters additionally satisfy equality between target overlap and success; polar processors have unit success and meet their joint-return fidelity lower bound after tracing the residual into the instrument environment.
+
+The JSON records the seed, versions, script hash, tolerance, dimensions, projection residuals and each instrument's success, target overlap and converse bound. To keep the stored report unchanged, pass `--output /tmp/unequal-converse.json`.
+
+These are finite checks of kernel orientation, normalization and physical maps. They do not search every processor or prove an asymptotic statement. The [charged amplitude proof](../science/approximate_allocation.md) establishes the unrestricted finite inequality and the necessary product threshold; [the joint-return proof](../science/exact_joint_return.md) establishes the matching upper guarantee.
 
 ## Construction checks
 

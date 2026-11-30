@@ -2,7 +2,7 @@
 
 This repository studies the total-copy cost of preparing the canonical purification of a rank-two flat-spectrum state from independent samples of the state and its complex conjugate. The total-copy theorem is Theta(sqrt(d)) at fixed squared fidelity above one half and fixed positive success probability below one, with arbitrary collective processing. An exactly matched purification/conjugate pair with a two-dimensional environment supplies an exact successful output from two specimens with probability 1/4.
 
-The exact per-stream frontier is a separate result: q_d^*(n,1)=2n/(d+2n-1), every pure allocation is an attained min(n,m)-variable LP, and hard mixed caps have optimum E[q_d^*(K,L)] over independent binomial signal counts. The broad nm-of-order-d interpretation remains conjectural; no approximate-fidelity product law is claimed.
+The exact per-stream frontier is a separate result: q_d^*(n,1)=2n/(d+2n-1), every pure allocation is an attained min(n,m)-variable LP, and hard mixed caps have optimum E[q_d^*(K,L)] over independent binomial signal counts. For positive pure caps n,m>=1, the charged approximate converse proves nm=Omega(d) at fixed squared fidelity above1/2 and fixed positive success. The existing polar construction meets that threshold even with deterministic global return. The exact finite/high-fidelity curve remains open; the product corollary excludes zero pools and is not a mixed-source achievability theorem.
 
 ## Scientific routes
 
@@ -12,7 +12,8 @@ The exact per-stream frontier is a separate result: q_d^*(n,1)=2n/(d+2n-1), ever
 - Lossless mixed occupancy measurement, exact binomial frontier, rare-stream ceilings and fully counted repetitions: science/mixed_frontier.md.
 - Constructive channel, complete positivity and fixed mixed-copy budget: science/construction.md.
 - Fischer decomposition, projective reproducing kernels and multiplication bound: science/harmonic_analysis.md.
-- Arbitrary-processor approximate converse: science/converse.md.
+- Unequal pure-cap approximate converse, charged kernel orientation, finite success/fidelity inequality, positive-pool product threshold and zero-stream boundary: science/approximate_allocation.md.
+- Balanced arbitrary-processor approximate converse and adaptive total-copy reduction: science/converse.md.
 - Purification gauge, environment dimension, spectrum and decision/output distinction: science/access_comparison.md.
 - Closest external and internal antecedents: references/RELATED_WORK.md; structured references: references/references.bib.
 - Numerical reproduction and its limits: verification/README.md.

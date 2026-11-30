@@ -99,7 +99,7 @@ Write $`B=C^\dagger C`$ and $`r=v_{n-1,m-1}(\psi)`$. The identity $`Cv=\sqrt{nm}
 \langle A^2\rangle_v=1+\frac{d-1}{4nm}.
 ```
 
-For the spectral distribution of $`A`$ in $`v`$, Hölder's inequality gives $`1=\mathbb E[A]\le(\mathbb E[\sqrt A])^{2/3}(\mathbb E[A^2])^{1/3}`$. This proves the stated fidelity guarantee. The guarantee applies to any positive pure allocation. The optimal approximate allocation law and exact return of mixed-source registers remain open here.
+For the spectral distribution of $`A`$ in $`v`$, Hölder's inequality gives $`1=\mathbb E[A]\le(\mathbb E[\sqrt A])^{2/3}(\mathbb E[A^2])^{1/3}`$. This proves the stated fidelity guarantee. The guarantee applies to any positive pure allocation. The [unequal approximate converse](approximate_allocation.md#necessary-and-sufficient-positive-pool-threshold) shows that a product of order $`d`$ is also necessary at fixed useful fidelity and positive success for positive pure pools. Hence this construction has the optimal allocation order even with joint return. The optimal finite-fidelity curve, its high-fidelity dependence and exact return of mixed-source registers remain open here.
 
 ## Sister results
 

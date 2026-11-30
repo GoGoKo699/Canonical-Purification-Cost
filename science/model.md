@@ -1,6 +1,6 @@
 # Model and copy complexity
 
-[Exact pure frontier](exact_frontier.md) · [Mixed frontier](mixed_frontier.md) · [Construction](construction.md) · [Harmonic analysis](harmonic_analysis.md) · [Converse](converse.md) · [Access comparison](access_comparison.md) · [Related work](../references/RELATED_WORK.md)
+[Exact pure frontier](exact_frontier.md) · [Approximate allocation](approximate_allocation.md) · [Mixed frontier](mixed_frontier.md) · [Construction](construction.md) · [Harmonic analysis](harmonic_analysis.md) · [Converse](converse.md) · [Access comparison](access_comparison.md) · [Related work](../references/RELATED_WORK.md)
 
 The task is to prepare a specified pure correlation from two streams of mixed quantum states. Both a state and its complex conjugate are supplied, so producing the conjugate marginal is already part of the available resource. The remaining task is to create the coherence required by the canonical purification.
 
@@ -94,11 +94,17 @@ Q_d^*(A,B)=\mathbb E[q_d^*(K,L)],
 
 with independent counts. All vacuum outcomes, surplus and rejected filters are charged. This frontier does not cover an additional stricter total cap $`t\lt A+B`$ by the same precollection argument.
 
-These exact allocation theorems and the total-copy theorem below answer different questions. The former uses exact rank-one accepted output and determines finite per-stream success. The latter permits approximate output, minimizes a total hard budget and establishes the dimension-uniform square-root law. Neither is a separate approximate lower bound on each stream.
+These exact allocation theorems and the total-copy theorem below answer different questions. The former uses exact rank-one accepted output and determines finite per-stream success. The latter permits approximate output, minimizes a total hard budget and establishes the dimension-uniform square-root law. Neither is a separate approximate lower bound on each stream. The [unequal approximate converse](approximate_allocation.md) separately controls the two pure caps through their product, rather than padding to balanced supplies.
 
 ## Pure joint return
 
 For $`n,m\ge1`$ pure specimens, the [joint-return task](exact_joint_return.md) adds the exact product of $`n-1`$ ordinary and $`m-1`$ conjugate specimens to the ideal purification output. Under that joint exactness requirement, the optimal heralded success is $`2M/(d+2M-1)`$ for $`M=\max(n,m)`$. Under deterministic approximate joint return, the polar construction gives squared fidelity at least $`nm/[nm+(d-1)/4]`$ with the full product. The pure joint contract and the mixed-source allocation theorem use different supplied specimens.
+
+## Approximate performance with positive pure caps
+
+For the stronger pure input with $`n,m\ge1`$, a fixed conditional squared fidelity $`F_0\in(1/2,1)`$ at fixed positive success requires $`nm\ge c_{F_0,p_{\min}}(d-1)`$. Conversely, $`nm\ge F_0(d-1)/[4(1-F_0)]`$ suffices deterministically, with squared fidelity at least $`F_0`$ for the entire purification and all returned specimens. The [finite unequal converse and proof](approximate_allocation.md) give explicit constants and include arbitrary approximate successful processors.
+
+This is a necessary and sufficient order threshold for positive pure supplies. The finite inequality also covers a zero supply, but the product corollary does not: a large single ordinary pure stream can support state estimation and approximate target preparation. The pure upper bound does not replace mixed-source extraction or its occupancy accounting. The exact optimal finite-fidelity curve remains open.
 
 ## Fidelity and success conventions
 
