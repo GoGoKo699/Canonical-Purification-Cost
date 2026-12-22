@@ -42,8 +42,10 @@ The [pure exact frontier](../science/exact_frontier.md) is an analytical LP char
 
 From the repository root, run:
 
-    OPENBLAS_NUM_THREADS=1 python3 verification/verify_all_allocation.py --self-test --output verification/results/exact_frontier.json
-    OPENBLAS_NUM_THREADS=1 python3 verification/check_pure_filter.py > verification/results/pure_filter.json
+    OPENBLAS_NUM_THREADS=1 python3 verification/verify_all_allocation.py \
+        --self-test --output verification/results/exact_frontier.json
+    OPENBLAS_NUM_THREADS=1 python3 verification/check_pure_filter.py \
+        > verification/results/pure_filter.json
 
 The first command checks 112 allocations with $`d=2,3,5,20`$ and budgets through six, 60 exact rational Jacobi recurrence identities, zero-budget boundaries, exchange symmetry and the sharp n-by-one formula. Seven explicit occupation-space success effects verify physical contractivity for the LP's residual operator. An exact rational primal/dual certificate proves the $`d=2,n=m=2`$ optimum $`12/13`$ independently of floating-point LP output.
 
