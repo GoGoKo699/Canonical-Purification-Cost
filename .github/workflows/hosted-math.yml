@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      CAPTURE_REVISION: '00c0a0c2249ab2eea88b02836936a0c8d7360818'
+      CAPTURE_REVISION: 'd97548283c04667ef66701fd76c44da38738f981'
       PROOF_PAGE: 'science/deterministic_return.md'
     steps:
       - name: Check out validation helper source
