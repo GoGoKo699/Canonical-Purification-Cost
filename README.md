@@ -23,7 +23,8 @@ Independent copies of $`\rho_\psi`$ and $`\rho_\psi^*`$ require and suffice with
 | Arbitrary pure hard allocation $`(n,m)`$, exact heralding | Attained finite LP with $`\min(n,m)`$ variables |
 | Pure supplies with exact return of all unused specimens | Sharp heralded success $`2M/(d+2M-1)`$, with $`M=\max(n,m)`$ |
 | Positive unequal pure supplies, fixed useful approximate fidelity and success | Necessary product $`nm=\Omega(d)`$; a sufficiently large constant multiple of $`d`$ suffices even with deterministic joint return |
-| Pure supplies with deterministic approximate joint return | Global squared fidelity at least $`nm/[nm+(d-1)/4]`$ |
+| Positive pure supplies, deterministic joint return | Exact [finite optimization](science/deterministic_return.md) with $`n+m+1`$ environment weights |
+| Balanced pure supplies, fixed $`d`$, $`N`$ per stream | Optimal deterministic joint infidelity $`d(d-1)/(32N^4)+o_d(N^{-4})`$ |
 | Mixed hard separate caps $`(A,B)`$, exact heralding | Exact binomial average $`Q_d^*(A,B)=\mathbb E[q_d^*(K,L)]`$ |
 | Matched purification/conjugate pair with environment dimension two | Two source preparations give the exact target with probability $`1/4`$ |
 
@@ -33,7 +34,19 @@ The comparison shows what is lost when the purifying registers are discarded. Bo
 
 The [exact unequal-budget frontier](science/exact_frontier.md) uses polynomial rigidity and charged harmonic kernels to cover arbitrary processors. It gives $`q_2^*(2,2)=12/13`$, improving the simple balanced residual-projection filter's $`1/2`$ success at that allocation. The [mixed-source frontier](science/mixed_frontier.md) counts every requested specimen, with independent signal counts $`K\sim\mathrm{Bin}(A,1/2)`$ and $`L\sim\mathrm{Bin}(B,1/2)`$. One conjugate mixed specimen imposes success at most $`1/2`$, however large the other supply.
 
-The mixed frontier concerns separate hard caps with total maximum $`A+B`$. The [pure joint-return results](science/exact_joint_return.md) quantify the effect of preserving the unused specimens. Exact return requires order $`d`$ total pure specimens for fixed positive success. Deterministic approximate joint return is possible with balanced supplies of order $`\sqrt d`$ at fixed fidelity. The [unequal approximate converse](science/approximate_allocation.md) proves that, for positive pure supplies, a fixed squared fidelity above $`1/2`$ at fixed positive success requires $`nm=\Omega(d)`$. The polar construction meets this product threshold even when every unused pure specimen is returned in the global fidelity test. The exact optimal finite-fidelity curve remains open.
+The mixed frontier concerns separate hard caps with total maximum $`A+B`$. The [pure joint-return results](science/exact_joint_return.md) quantify the effect of preserving the unused specimens. Exact return requires order $`d`$ total pure specimens for fixed positive success. Deterministic approximate joint return is possible with balanced supplies of order $`\sqrt d`$ at fixed fidelity. The [unequal approximate converse](science/approximate_allocation.md) proves that, for positive pure supplies, a fixed squared fidelity above $`1/2`$ at fixed positive success requires $`nm=\Omega(d)`$. The polar construction meets this product threshold even when every unused pure specimen is returned in the global fidelity test.
+
+## Why discarding a register helps
+
+Suppose the sources now supply **pure** copies of the unknown signal and its conjugate. The processor must output the purification and return every specimen except one per stream. One squared fidelity tests the entire product. Can a deterministic channel outperform every isometry directly into those output registers?
+
+Yes. With $`N`$ copies per stream and $`d`$ fixed, direct isometries preserve pairwise overlaps and have optimal infidelity of order $`N^{-2}`$. A channel can let an extra register carry part of the overlap and discard it. An extra register of dimension $`d^2`$ suffices on the promised inputs to attain the optimal leading term
+
+```math
+1-F_*=\frac{d(d-1)}{32N^4}+o_d(N^{-4}).
+```
+
+The [joint-fidelity proof](science/deterministic_return.md) gives the optimum for every positive allocation as a finite convex optimization. With one specimen per stream at $`d=2`$, it gives $`91/96`$ instead of the polar construction’s $`(2+\sqrt3)/4`$. This comparison concerns deterministic squared fidelity. The probability of heralding an exact result answers a separate question.
 
 ## Sister relationship
 
@@ -47,7 +60,8 @@ Start with the [model and theorem](science/model.md). The [science guide](scienc
 |---|---|
 | What is supplied, produced and counted? | [Operational model](science/model.md) |
 | What is the exact optimum for each unequal pure allocation? | [Exact frontier and arbitrary-processor converse](science/exact_frontier.md) |
-| How does preserving spare pure specimens change the task? | [Exact and approximate joint return](science/exact_joint_return.md) |
+| How does preserving spare pure specimens change the task? | [Exact return and polar construction](science/exact_joint_return.md) |
+| How much can a discarded register improve deterministic accuracy? | [Finite optimum and sharp high-fidelity law](science/deterministic_return.md) |
 | How do hard mixed-source caps enter the exact frontier? | [Lossless extraction and binomial frontier](science/mixed_frontier.md) |
 | How does the protocol reach the square-root scale? | [Exact construction and finite copy budget](science/construction.md) |
 | Which symmetry identities control the bound? | [Projective harmonics](science/harmonic_analysis.md) |
@@ -62,13 +76,13 @@ The educational anchor is John Watrous's *The Theory of Quantum Information* (20
 
 ## Reproduce the finite checks
 
-The [verification guide](verification/README.md) specifies the environment, command and expected output. The code independently constructs normalized occupation-basis matrices for the complete successful operation. It checks physical normalization, accepted-state factorization, success probabilities and the matched-purification comparison. These finite checks test implementation and normalization; the dimension-uniform theorem follows from the analytical proofs.
+The [verification guide](verification/README.md) specifies the environment, command and expected output. Run `python3 verification/check_deterministic_return.py` for the qubit Choi certificate, finite allocations and high-fidelity checks. The other tests construct occupation-basis matrices for the complete successful operation. It checks physical normalization, accepted-state factorization, success probabilities and the matched-purification comparison. These finite checks test implementation and normalization; the dimension-uniform theorem follows from the analytical proofs.
 
 ## Scope
 
 The known reference direction, flat rank-two spectrum and fixed conjugation basis are part of the model. The constant-cost comparison supplies an exactly conjugate-correlated pair with a known constant environmental dimension. Arbitrary purifications with unrelated gauges do not provide that resource. The result concerns producing a quantum state; no decision-query separation is claimed.
 
-The upper bounds and optimal filters are information theoretic. The exact unequal-allocation LP and the positive-pool approximate product threshold are established. An elementary exact all-allocation formula, efficient gate synthesis, general-rank preparation and the optimal finite- or high-fidelity allocation curve remain open. The approximate product threshold assumes both pure pools are nonempty; the finite converse also treats a missing stream without imposing a product impossibility there. [Related work](references/RELATED_WORK.md) credits the existing random-purification, superposition and mixed-tensor methods that inform the proof.
+The upper bounds and optimal filters are information theoretic. The exact unequal-allocation LP and the positive-pool approximate product threshold are established. Questions remaining include efficient gate synthesis, general-rank preparation and uniform high-fidelity estimates when dimension and both supplies grow together. The approximate product threshold assumes both pure pools are nonempty; the finite converse also treats a missing stream without imposing a product impossibility there. [Related work](references/RELATED_WORK.md) credits the existing random-purification, superposition and mixed-tensor methods that inform the proof.
 
 ## Purpose and contact
 

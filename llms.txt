@@ -2,13 +2,17 @@
 
 This repository studies the total-copy cost of preparing the canonical purification of a rank-two flat-spectrum state from independent samples of the state and its complex conjugate. The total-copy theorem is Theta(sqrt(d)) at fixed squared fidelity above one half and fixed positive success probability below one, with arbitrary collective processing. An exactly matched purification/conjugate pair with a two-dimensional environment supplies an exact successful output from two specimens with probability 1/4.
 
-The exact per-stream frontier is a separate result: q_d^*(n,1)=2n/(d+2n-1), every pure allocation is an attained min(n,m)-variable LP, and hard mixed caps have optimum E[q_d^*(K,L)] over independent binomial signal counts. For positive pure caps n,m>=1, the charged approximate converse proves nm=Omega(d) at fixed squared fidelity above1/2 and fixed positive success. The existing polar construction meets that threshold even with deterministic global return. The exact finite/high-fidelity curve remains open; the product corollary excludes zero pools and is not a mixed-source achievability theorem.
+The exact per-stream frontier is a separate result: q_d^*(n,1)=2n/(d+2n-1), every pure allocation is an attained min(n,m)-variable LP, and hard mixed caps have optimum E[q_d^*(K,L)] over independent binomial signal counts. For positive pure caps n,m>=1, the charged approximate converse proves nm=Omega(d) at fixed squared fidelity above 1/2 and fixed positive success. The existing polar construction meets that threshold even with deterministic global return. The product corollary assumes positive pools. Mixed-source extraction has its own cost.
+
+With n,m positive pure specimens, test the canonical output and all n−1,m−1 spare specimens jointly. The optimal deterministic squared fidelity follows from a concave maximization over n+m+1 environment weights. It is 91/96 for one pure qubit per stream. For fixed d and N pure specimens per stream, the optimal joint infidelity is d(d−1)/(32N^4) + o_d(N^−4). Direct isometries into the specified output registers incur order N^−2. The sharper channel uses a discarded register of dimension d² on the promised symmetric space. The coefficient concerns fixed dimension, with no uniform joint dimension–accuracy or gate cost claim.
 
 ## Scientific routes
 
 - Overview: README.md and science/README.md.
 - Exact model, quantifiers and charged resources: science/model.md.
 - Pure exact filter norm, arbitrary-processor rigidity, charged harmonic weights and exact finite LP: science/exact_frontier.md.
+- Exact success with returned pure specimens and the polar guarantee in science/exact_joint_return.md.
+- Optimal deterministic joint fidelity, the discarded register, two-scale converse and direct-isometry limit in science/deterministic_return.md. Run python3 verification/check_deterministic_return.py for an independent qubit Choi certificate and finite tests.
 - Lossless mixed occupancy measurement, exact binomial frontier, rare-stream ceilings and fully counted repetitions: science/mixed_frontier.md.
 - Constructive channel, complete positivity and fixed mixed-copy budget: science/construction.md.
 - Fischer decomposition, projective reproducing kernels and multiplication bound: science/harmonic_analysis.md.
