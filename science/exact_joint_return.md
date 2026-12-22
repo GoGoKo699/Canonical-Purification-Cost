@@ -63,10 +63,10 @@ Here $`C^\dagger C`$ on the input and $`CC^\dagger`$ on the residual have the sa
 
 Refine the success branch into Kraus maps $`K_\alpha`$, applying any known routing first. Positivity and the rank-one joint target imply that each $`K_\alpha v_{n,m}(\psi)`$ is a scalar multiple of the joint target, including the zero vector. This property also holds when the instrument discards records or reports several success outcomes.
 
-For independent formal vectors $`z,w`$, write $`\eta(z,w)=\sum_i z_iw_i`$. The homogeneous joint target is
+For independent formal vectors $`z,w`$, write $`\eta(z,w)=\sum_i z_i w_i`$. The homogeneous joint target is
 
 ```math
-t(z,w)=\frac{\eta(z,w)|\mathrm{vac},\mathrm{vac}\rangle+\sum_{i,j}z_iw_j|i,j\rangle}{\sqrt2}
+t(z,w)=\frac{\eta(z,w)|\mathrm{vac},\mathrm{vac}\rangle+\sum_{i,j}z_i w_j|i,j\rangle}{\sqrt2}
 \otimes z^{\otimes(n-1)}\otimes w^{\otimes(m-1)}.
 ```
 
@@ -99,7 +99,7 @@ Write $`B=C^\dagger C`$ and $`r=v_{n-1,m-1}(\psi)`$. The identity $`Cv=\sqrt{nm}
 \langle A^2\rangle_v=1+\frac{d-1}{4nm}.
 ```
 
-For the spectral distribution of $`A`$ in $`v`$, Hölder's inequality gives $`1=\mathbb E[A]\le(\mathbb E[\sqrt A])^{2/3}(\mathbb E[A^2])^{1/3}`$. This proves the stated fidelity guarantee. The guarantee applies to any positive pure allocation. The [unequal approximate converse](approximate_allocation.md#necessary-and-sufficient-positive-pool-threshold) shows that a product of order $`d`$ is also necessary at fixed useful fidelity and positive success for positive pure pools. Hence this construction has the optimal allocation order even with joint return. The optimal finite-fidelity curve, its high-fidelity dependence and exact return of mixed-source registers remain open here.
+For the spectral distribution of $`A`$ in $`v`$, Hölder's inequality gives $`1=\mathbb E[A]\le(\mathbb E[\sqrt A])^{2/3}(\mathbb E[A^2])^{1/3}`$. This proves the stated fidelity guarantee. The guarantee applies to any positive pure allocation. The [unequal approximate converse](approximate_allocation.md#necessary-and-sufficient-positive-pool-threshold) shows that a product of order $`d`$ is also necessary at fixed useful fidelity and positive success for positive pure pools. Hence this construction has the optimal allocation order even with joint return. The [deterministic joint-fidelity optimum](deterministic_return.md) refines this guarantee for all positive pure allocations. At fixed $`d`$ with $`N`$ per stream, every direct isometry incurs at least order $`N^{-2}`$ infidelity. A channel with a discarded register achieves order $`N^{-4}`$. Exact return of mixed-source registers is a separate question.
 
 ## Sister results
 

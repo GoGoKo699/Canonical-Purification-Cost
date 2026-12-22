@@ -95,7 +95,7 @@ Let $`P_j`$ be the corresponding orthogonal tensor-sector projections. The top t
 \le\delta_{n,m}.
 ```
 
-The coordinates of $`DP_jv_{n,m}(\psi)`$ lie in the function space $`\mathcal H_{r+j,j}`$. This follows by viewing a coordinate of $`D`$ as a linear functional on tensors and restricting its Fischer-sector polynomial to the sphere. It does not require $`D`$ to commute with the group action. Distinct harmonic sectors are Haar-orthogonal.
+The coordinates of $`DP_j v_{n,m}(\psi)`$ lie in the function space $`\mathcal H_{r+j,j}`$. This follows by viewing a coordinate of $`D`$ as a linear functional on tensors and restricting its Fischer-sector polynomial to the sphere. It does not require $`D`$ to commute with the group action. Distinct harmonic sectors are Haar-orthogonal.
 
 ## Multiplication leakage at nonzero charge
 
@@ -130,7 +130,7 @@ Charged Jacobi orthogonality says
 =\frac{\delta_{ij}}{h_j}.
 ```
 
-The coefficient of $`Q_{k+1}`$ in $`tQ_k`$ is the ratio of their leading coefficients, equal to $`A_k`$ above. The trace is therefore $`h_kA_k`$. The retained scalar is $`1-A_k`$ because $`\mathsf M`$ is an isometry. This also proves (A6) for vector-valued amplitudes by expansion in an orthonormal environment basis. $`\square`$
+The coefficient of $`Q_{k+1}`$ in $`tQ_k`$ is the ratio of their leading coefficients, equal to $`A_k`$ above. The trace is therefore $`h_k A_k`$. The retained scalar is $`1-A_k`$ because $`\mathsf M`$ is an isometry. This also proves (A6) for vector-valued amplitudes by expansion in an orthonormal environment basis. $`\square`$
 
 ## Arbitrary processors and the coherence bound
 
@@ -196,7 +196,7 @@ It therefore achieves every fixed $`F_0\lt1`$ whenever
 nm\ge\frac{F_0}{4(1-F_0)}(d-1).
 ```
 
-Partial trace cannot decrease fidelity, so Theorem 1 also lower-bounds this stronger joint-return task. Equations (A7)–(A8) establish the positive-pool allocation threshold: a product of order $`d`$ is necessary and a sufficiently large constant multiple suffices. The constants depend on the requested fidelity and success. They do not assert the exact optimal finite-fidelity curve. In particular, the lower bound is already valid for target-only heralding, while the upper bound is deterministic and tests every returned specimen jointly.
+Partial trace cannot decrease fidelity, so Theorem 1 also lower-bounds this stronger joint-return task. Equations (A7)–(A8) establish the positive-pool allocation threshold: a product of order $`d`$ is necessary and a sufficiently large constant multiple suffices. The constants depend on the requested fidelity and success. The [finite deterministic optimum](deterministic_return.md) uses the stronger joint target and optimizes the channel for each positive allocation. In particular, the lower bound is already valid for target-only heralding, while the upper bound is deterministic and tests every returned specimen jointly.
 
 For balanced positive supplies this recovers $`n=m=\Theta(\sqrt d)`$. With a single conjugate specimen, $`n=\Theta(d)`$ is necessary and sufficient at fixed useful approximate performance. Thus large imbalance is paid for by the other source. Exact joint return has the different fixed-success condition $`\max(n,m)=\Omega(d)`$; its exact frontier remains unchanged.
 
@@ -211,6 +211,6 @@ The finite inequality (A2) includes a missing stream. If $`m=0`$, then $`\delta_
 
 The measurement normalization and the stated moment follow from the symmetric Haar moment; covariance makes the guarantee uniform in the unknown input. Thus a sufficiently large ordinary-only supply can achieve fixed useful approximation. The positive-pool threshold (A7)–(A8) assumes $`n,m\ge1`$ and must not be applied at that boundary. The joint-return target written here likewise requires both pools to be nonempty.
 
-Independent mixed specimens under separate caps can be simulated by the stronger corresponding pure supplies using the known vacuum-replacement channel. Hence (A2) is also a valid approximate mixed-source converse with those caps. The pure joint-return upper is not a mixed-source achievability theorem: extraction counts fluctuate, and the [exact binomial frontier](mixed_frontier.md) retains its occupancy ceilings. No exact approximate-fidelity binomial optimization, product-only mixed frontier, optimal high-fidelity law or efficient gate synthesis is asserted.
+Independent mixed specimens under separate caps can be simulated by the stronger corresponding pure supplies using the known vacuum-replacement channel. Hence (A2) is also a valid approximate mixed-source converse with those caps. The pure joint-return upper is not a mixed-source achievability theorem: extraction counts fluctuate, and the [exact binomial frontier](mixed_frontier.md) retains its occupancy ceilings. The sharp high-fidelity asymptotic in the [joint-return analysis](deterministic_return.md) fixes the dimension and balances two pure streams. Its derivation leaves the mixed-source high-fidelity problem and gate-efficient synthesis open.
 
 The result uses the task's charged harmonic decomposition and a bound on the coherence between the known vacuum branch and the signal-pair branch. It does not follow from an exact-output LP or a unitary-Choi composition theorem. The [related-work account](../references/RELATED_WORK.md) distinguishes those inherited tools and the current ordinary-sample canonical-purification algorithms.

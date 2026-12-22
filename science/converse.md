@@ -353,7 +353,7 @@ For a hard total mixed-copy budget $`T`$, a useful necessary finite-dimensional 
 ```math
 F_0-\frac12
 \leq\frac{\sqrt{\lambda_T}}2
-+\sqrt{\frac{\delta_T}{p_{\min}}}.
++\sqrt{\delta_T/p_{\min}}.
 
 ```
 

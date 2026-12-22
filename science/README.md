@@ -12,6 +12,10 @@ The [pure joint-return frontier](exact_joint_return.md) adds the unused specimen
 
 The [unequal approximate theorem](approximate_allocation.md) extends the robust coherence bound to charged amplitude spaces. It proves that positive pure caps must satisfy $`nm=\Omega(d)`$ for any fixed improvement above squared fidelity $`1/2`$ at fixed positive success. The polar joint-return construction meets that threshold. Its proof explicitly distinguishes the tensor Gram kernel from the conjugate function projection kernel, including a missing-stream boundary outside the product corollary.
 
+## Deterministic joint fidelity
+
+The [finite optimization and high-fidelity proof](deterministic_return.md) use the same charged input weights as the exact frontier. Here the extra variable is the overlap of the states left in a discarded register. The one-pair qubit optimum is $`91/96`$. With fixed signal dimension and $`N`$ pure specimens per stream, preserving overlaps directly costs order $`N^{-2}`$ in joint infidelity. Letting a register carry part of that overlap reduces the optimal error to $`d(d-1)/(32N^4)+o_d(N^{-4})`$. The proof establishes the leading coefficient by testing every possible discarded state family at two scales.
+
 ## Total-copy and access-comparison route
 
 1. [Model and theorem](model.md) fixes the promised state family, target, squared-fidelity convention, success instrument and hard total-copy budget. It separates the exact per-stream frontier from the approximate total-copy theorem and states the source promises.

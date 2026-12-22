@@ -42,8 +42,10 @@ The [pure exact frontier](../science/exact_frontier.md) is an analytical LP char
 
 From the repository root, run:
 
-    OPENBLAS_NUM_THREADS=1 python3 verification/verify_all_allocation.py --self-test --output verification/results/exact_frontier.json
-    OPENBLAS_NUM_THREADS=1 python3 verification/check_pure_filter.py > verification/results/pure_filter.json
+    OPENBLAS_NUM_THREADS=1 python3 verification/verify_all_allocation.py \
+        --self-test --output verification/results/exact_frontier.json
+    OPENBLAS_NUM_THREADS=1 python3 verification/check_pure_filter.py \
+        > verification/results/pure_filter.json
 
 The first command checks 112 allocations with $`d=2,3,5,20`$ and budgets through six, 60 exact rational Jacobi recurrence identities, zero-budget boundaries, exchange symmetry and the sharp n-by-one formula. Seven explicit occupation-space success effects verify physical contractivity for the LP's residual operator. An exact rational primal/dual certificate proves the $`d=2,n=m=2`$ optimum $`12/13`$ independently of floating-point LP output.
 
@@ -76,6 +78,23 @@ OPENBLAS_NUM_THREADS=1 python3 verification/check_joint_return.py
 ```
 
 The script builds the contraction and extraction maps in normalized occupation bases for seven pure allocations. It checks the exact success effect and the full target with returned specimens on seeded complex inputs. It also diagonalizes the Gram operator, checks the moments of the polar construction and evaluates the squared fidelity of its output. The [joint-return proof](../science/exact_joint_return.md) supplies the arbitrary-processor converse and the dimension-uniform guarantee.
+
+## Deterministic joint fidelity
+
+With the same requirements installed, run from the repository root
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 verification/check_deterministic_return.py
+```
+
+The [script](check_deterministic_return.py) checks the [joint-fidelity proof](../science/deterministic_return.md) in four ways.
+
+1. For one qubit per stream, it reconstructs the harmonic optimum $`91/96`$ and independently integrates the qubit Choi problem exactly. In input-first order, let $`H`$ average the projector onto the conjugated input tensored with the target. The output is compressed to the five-dimensional vacuum-pair and signal-pair subspace. Any output weight outside it can be replaced by a state in that subspace without reducing fidelity. Let $`P_0`$ project onto the normalized vectorized identity in the input and let $`P_1=I-P_0`$. The matrix $`Y=13P_0/24+13P_1/96`$ has trace $`91/96`$. The script verifies $`Y\otimes I_5-H\ge0`$, bounding average fidelity for every channel by tracing against its positive Choi matrix with identity input marginal. It constructs an isometry to the output and a four-dimensional environment, checks its normalization, and checks saturation and zero dual slack on the Choi support. The sector proof gives uniform attainment.
+2. For five allocations it constructs the full product-weight matrix by exact polynomial elimination. The last environment column contributes strictly to the top input sector even when $`n\gt m`$. A feasible simplex point and the tangent plane to the concave amplitude give floating-point estimates of lower and upper bounds, with a gap below $`2\times10^{-6}`$ in these cases. Only the qubit certificate here is an exact optimization check.
+3. For $`d=2,3,7`$, environment degrees zero through eleven and moment indices zero through thirteen, it checks the integral identity and monotonicity across the degree cutoff by rational arithmetic.
+4. It evaluates the constructive squared-overlap guarantee $`H^2`$ with 45 decimal digits for $`N=50,200,1000`$ per stream. In this last test $`H`$ denotes the scalar sector overlap. The scaled error $`32N^4(1-H^2)/[d(d-1)]`$ at $`N=1000`$ is approximately $`1.002010`$, $`1.002012`$ and $`1.002022`$ in dimension order. The two-scale converse in the proof establishes optimality of the limit.
+
+The default run prints two `PASS` lines and the finite values. For a small allocation, `python3 verification/check_deterministic_return.py --case 3 4 1` evaluates the numerical bounds at $`d=3,n=4,m=1`$, both about $`0.97175325`$. Floating-point estimates are diagnostic and can lose accuracy for larger inputs.
 
 ## Unequal approximate converse
 
@@ -128,7 +147,7 @@ and $`d^2`$ blocks for signal pairs. The checks are:
 - The extraction is an isometry and the computed residual projector is
   idempotent.
 - The contraction commutator is
-  $`C_NC_N^{\dagger}-C_{N-1}^{\dagger}C_{N-1}=(d+2N-2)I`$.
+  $`C_N C_N^{\dagger}-C_{N-1}^{\dagger}C_{N-1}=(d+2N-2)I`$.
 - The full spectrum of $`C_N^{\dagger}C_N`$ agrees with
   $`(N-\ell)(d+N+\ell-1)`$ with multiplicity
   $`\binom{d+\ell-1}{\ell}^2-\binom{d+\ell-2}{\ell-1}^2`$.

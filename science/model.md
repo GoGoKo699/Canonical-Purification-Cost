@@ -104,7 +104,11 @@ For $`n,m\ge1`$ pure specimens, the [joint-return task](exact_joint_return.md) a
 
 For the stronger pure input with $`n,m\ge1`$, a fixed conditional squared fidelity $`F_0\in(1/2,1)`$ at fixed positive success requires $`nm\ge c_{F_0,p_{\min}}(d-1)`$. Conversely, $`nm\ge F_0(d-1)/[4(1-F_0)]`$ suffices deterministically, with squared fidelity at least $`F_0`$ for the entire purification and all returned specimens. The [finite unequal converse and proof](approximate_allocation.md) give explicit constants and include arbitrary approximate successful processors.
 
-This is a necessary and sufficient order threshold for positive pure supplies. The finite inequality also covers a zero supply, but the product corollary does not: a large single ordinary pure stream can support state estimation and approximate target preparation. The pure upper bound does not replace mixed-source extraction or its occupancy accounting. The exact optimal finite-fidelity curve remains open.
+This is a necessary and sufficient order threshold for positive pure supplies. The finite inequality also covers a zero supply, but the product corollary does not: a large single ordinary pure stream can support state estimation and approximate target preparation. The pure upper bound does not replace mixed-source extraction or its occupancy accounting.
+
+## Deterministic return of the pure specimens
+
+A different output contract starts with $`n,m\ge1`$ pure signal specimens in the two streams and keeps $`n-1,m-1`$ of them in the target. Test squared fidelity with $`T_\psi\otimes v_{n-1,m-1}(\psi)`$ on every trial, minimizing over the signal ray. The [finite optimum](deterministic_return.md) includes arbitrary channels. A direct isometry maps the input to the specified output registers alone. For $`n=m=N`$ and fixed $`d`$, the optimal infidelity is of order $`N^{-2}`$ for direct isometries and asymptotic to $`d(d-1)/(32N^4)`$ for arbitrary channels. The latter allow a discarded register. The [exact heralding result](exact_joint_return.md) instead optimizes acceptance with no error on success.
 
 ## Fidelity and success conventions
 

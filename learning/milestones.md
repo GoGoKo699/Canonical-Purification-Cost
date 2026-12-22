@@ -2,14 +2,14 @@
 
 [Learning guide](README.md) · [Educational anchor and bridge](anchor.md) · [Scientific guide](../science/README.md) · [Exact model and theorem](../science/model.md)
 
-The project asks how many independent copies of an unknown mixed state and its complex conjugate are needed to prepare a specified pure correlation. The promised family has a known vacuum direction and one unknown signal direction. Its canonical purification requires coherence between the vacuum pair and the conjugate signal pair. The project determines the exact heralded frontier for hard separate source budgets, proves the robust total-copy and positive-pure-pool approximate allocation theorems, and compares samples with matched conjugate purifications.
+The project asks how many independent copies of an unknown mixed state and its complex conjugate are needed to prepare a specified pure correlation. The promised family has a known vacuum direction and one unknown signal direction. Its canonical purification requires coherence between the vacuum pair and the conjugate signal pair. The project determines the exact heralded frontier for hard separate source budgets, proves the robust total-copy and positive-pure-pool approximate allocation theorems, compares samples with matched conjugate purifications and determines how a discarded register changes deterministic joint fidelity.
 
 This map has exactly thirty understanding targets. The allocation follows the proof rather than the chapter order of the educational source.
 
 | Phase | Milestones | Role in the scientific account |
 |---|---|---|
 | Background/preliminaries | M01–M13 | Connect states, purifications, physical operations, success criteria, sample resources, symmetry, and averaged amplitudes into a precise preparation problem. M13 integrates this framework. |
-| Narrative/innovation | M14–M30 | Connect exact filters to polynomial rigidity, the all-allocation LP and the mixed-source binomial frontier; then situate them beside the inherited robust total-copy theorem and matched-purification comparison. M30 integrates the result and its limits. |
+| Narrative/innovation | M14–M30 | Connect exact filters to polynomial rigidity, the all-allocation LP and the mixed-source binomial frontier; then situate them beside the inherited robust total-copy theorem and matched-purification comparison. M29 links the returned specimens to the role of a discarded register. M30 integrates the result and its limits. |
 
 Thirteen foundational milestones are useful because the argument connects three kinds of reasoning: physical operations on states, hard resource accounting, and orthogonal decompositions of functions of an unknown direction. Seventeen narrative milestones then connect local contraction to unrestricted exact processing, hard mixed-source accounting, and the two existing comparisons. The normalized harmonic decomposition supports the finite exact frontier and the balanced and charged approximate converses, but those results have different success and budget quantifiers. Each phase moves from individual objects and mechanisms to the complete statement it supports.
 
@@ -257,7 +257,7 @@ Scaling by the reciprocal norm gives exact uniform success $`2n/(d+2n-1)`$. Exte
 
 **Central question:** What does a pure exact successful output force on every Kraus amplitude?
 
-**Understanding target:** Every accepting Kraus vector must lie on the same target ray, because positive outputs cannot cancel outside that ray. Let its vacuum and signal amplitudes be $`A(z,w)`$ and $`B_{ij}(z,w)`$, of bidegree $`(n,m)`$, with $`r(z,w)=\sum_i z_iw_i`$. Homogenizing exactness on unit physical vectors gives $`rB_{ij}=z_iw_jA`$. Rescaling first and then substituting $`z=x+iy,w=x-iy`$ makes this an independent-variable polynomial identity. For $`d\ge2`$, irreducibility of $`r`$ forces $`A=ra`$ with bidegree $`(n-1,m-1)`$.
+**Understanding target:** Every accepting Kraus vector must lie on the same target ray, because positive outputs cannot cancel outside that ray. Let its vacuum and signal amplitudes be $`A(z,w)`$ and $`B_{ij}(z,w)`$, of bidegree $`(n,m)`$, with $`r(z,w)=\sum_i z_i w_i`$. Homogenizing exactness on unit physical vectors gives $`rB_{ij}=z_i w_jA`$. Rescaling first and then substituting $`z=x+iy,w=x-iy`$ makes this an independent-variable polynomial identity. For $`d\ge2`$, irreducibility of $`r`$ forces $`A=ra`$ with bidegree $`(n-1,m-1)`$.
 
 **Dependencies and story role:** Uses M04, M06, M11–M12 and M15. It changes an exact output promise into a restriction on every possible accepted map.
 
@@ -422,7 +422,7 @@ The top-sector trace pairs conjugate amplitude kernels, giving the weight $`t^{n
 
 **Dependencies and story role:** Uses M07–M08, M15, M19 and M25–M26. It identifies the resource tradeoff without replacing the exact LP or mixed occupancy theorem.
 
-**Conceptual connection:** The threshold assumes both pure pools are positive. With one pool absent, a large ordinary pure supply can support state estimation and approximate target preparation. Strongly unequal mixed budgets additionally retain extraction ceilings; the pure upper bound cannot erase them. Exact finite-fidelity constants and the high-fidelity frontier remain separate questions.
+**Conceptual connection:** The threshold assumes both pure pools are positive. With one pool absent, a large ordinary pure supply can support state estimation and approximate target preparation. Strongly unequal mixed budgets additionally retain extraction ceilings; the pure upper bound cannot erase them. M29 treats the sharper question of optimizing deterministic accuracy when the joint output includes all the spare pure specimens.
 
 **Sources:** [Watrous2018], §§2.2.2, 3.2; [necessary and sufficient threshold](../science/approximate_allocation.md#necessary-and-sufficient-positive-pool-threshold); [zero-supply and mixed boundaries](../science/approximate_allocation.md#zero-supplies-mixed-inputs-and-scope); [joint-return construction](../science/exact_joint_return.md).
 
@@ -440,19 +440,19 @@ The top-sector trace pairs conjugate amplitude kernels, giving the weight $`t^{n
 
 **Sources:** [Watrous2018], §§2.1.3, 2.2.2, 3.2; [matched Bell contraction and general-spectrum limits](../science/access_comparison.md).
 
-### M29: Exact and approximate return of pure specimens
+### M29: Returning the specimens while discarding an auxiliary register
 
 **Phase:** Narrative/innovation.
 
-**Central question:** How does including unused specimens in the target change the cost?
+**Central question:** Why can a channel with a discarded register outperform every direct isometry while returning the same specimens?
 
-**Understanding target:** Exact joint return forces every accepting Kraus map to be a scalar multiple of $`W`$. The occupation norm sets its optimal success to $`2M/(d+2M-1)`$, with $`M=\max(n,m)`$. Check that two specimens per pool at $`d=2`$ give $`4/5`$, compared with $`12/13`$ when residual systems can be altered. The polar isometry provides a deterministic joint squared fidelity of at least $`nm/[nm+(d-1)/4]`$.
+**Understanding target:** Exact joint return forces every accepting Kraus map to be a scalar multiple of $`W`$. The occupation norm sets its optimal success to $`2M/(d+2M-1)`$, with $`M=\max(n,m)`$. Check that two specimens per pool at $`d=2`$ give $`4/5`$, compared with $`12/13`$ when residual systems can be altered. For deterministic preparation, explain why the sector weights of the input and the joint target times an environment give a classical overlap to maximize. Use the two-row matrix for one qubit per stream to obtain $`91/96`$.
 
-**Dependencies and story role:** Uses M05, M07, M15, M17, M21 and M27. It connects exactness, whole-space contractivity and fidelity on the same joint target, with the approximate allocation order already supplied by M27.
+**Dependencies and story role:** Uses M05, M07, M12, M15, M17, M19–M21 and M27. It connects exactness, whole-space contractivity and fidelity on the same joint target, with the approximate allocation order already supplied by M27.
 
-**Conceptual connection:** Scalar normalization leaves the joint target exact. Polar normalization changes the state in exchange for deterministic joint approximation. The same symmetric contraction norm appears in exact program composition and exact Bell return.
+**Conceptual connection:** Scalar normalization leaves the joint target exact. Polar normalization changes the state in exchange for deterministic joint approximation. A direct isometry preserves pairwise overlaps. With $`N`$ copies per stream, adding an environment with kernel $`(1+t)/2`$ changes the discrepancy from linear to quadratic in $`1-t`$. Follow the finite differences of the sector weights and the two-scale test to see why the optimal joint infidelity at fixed $`d`$ drops from order $`N^{-2}`$ to order $`N^{-4}`$.
 
-**Sources:** [Watrous2018], §§2.2.2, 3.2, 6.3.1, 7.1.1. [Pure joint return](../science/exact_joint_return.md) · [Program composition](https://github.com/GoGoKo699/Quantum-Program-Composition/blob/main/science/exact_joint_return.md) · [Multicopy teleportation](https://github.com/GoGoKo699/Quantum-Multicopy-Teleportation/blob/main/science/exact-return.md).
+**Sources:** [Watrous2018], §§2.2.2, 3.2, 6.3.1, 7.1.1. [Pure joint return](../science/exact_joint_return.md) · [Finite optimum and sharp error](../science/deterministic_return.md) · [Program composition](https://github.com/GoGoKo699/Quantum-Program-Composition/blob/main/science/exact_joint_return.md) · [Multicopy teleportation](https://github.com/GoGoKo699/Quantum-Multicopy-Teleportation/blob/main/science/exact-return.md).
 
 ### M30: Synthesis of exact assembly, hard budgets and access
 
@@ -460,12 +460,12 @@ The top-sector trace pairs conjugate amplitude kernels, giving the weight $`t^{n
 
 **Central question:** What is the complete current account of canonical-purification cost?
 
-**Understanding target:** The coherent contraction/extraction mechanism gives physical exact filters. Exact-output rigidity identifies every allowed residual dependence, and positive Gram domination gives an attained all-allocation LP. Known orthogonal occupancy flags convert it losslessly into the hard mixed-budget frontier, retaining source scarcity and all failed consumption. The inherited robust harmonic converse and balanced construction separately establish the fixed-performance total-copy law. Exact joint return costs order $`d`$ at fixed success. Polar normalization attains fixed joint fidelity at order $`\sqrt d`$ with balanced pure supplies, and the charged approximate converse makes the positive-pool product scale necessary at fixed useful performance. Matched conjugate environments are a separate physical resource.
+**Understanding target:** The coherent contraction/extraction mechanism gives physical exact filters. Exact-output rigidity identifies every allowed residual dependence, and positive Gram domination gives an attained all-allocation LP. Known orthogonal occupancy flags convert it losslessly into the hard mixed-budget frontier, retaining source scarcity and all failed consumption. The inherited robust harmonic converse and balanced construction separately establish the fixed-performance total-copy law. Exact joint return costs order $`d`$ at fixed success. Polar normalization attains fixed joint fidelity at order $`\sqrt d`$ with balanced pure supplies, and the charged approximate converse makes the positive-pool product scale necessary at fixed useful performance. For fixed $`d`$ and growing $`N`$ per pure stream, a discarded register attains the leading joint infidelity $`d(d-1)/(32N^4)`$. The matched conjugate environments supplied by a source in M28 are a separate physical resource.
 
 **Dependencies and story role:** Integrates M14–M29 and completes the narrative phase. It joins the exact finite frontier, the robust asymptotic theorem and the access comparisons without changing any promise.
 
 **Conceptual connection:** The scientific contribution measures the coherent assembly still needed after both conjugate marginals are supplied. Its scope is fixed by the source registers, exactness, success and budget quantifiers; the finite-fidelity frontier, mixed-source occupancy limits and implementation questions stay separate.
 
-**Sources:** [Watrous2018], §§2.1.3, 2.2.2, 3.2, 7.1.1, 7.2.1; [scientific guide](../science/README.md); [exact pure frontier](../science/exact_frontier.md); [mixed frontier](../science/mixed_frontier.md); [total-copy theorem](../science/model.md); [access comparison](../science/access_comparison.md); [verification](../verification/README.md).
+**Sources:** [Watrous2018], §§2.1.3, 2.2.2, 3.2, 7.1.1, 7.2.1; [scientific guide](../science/README.md); [exact pure frontier](../science/exact_frontier.md); [mixed frontier](../science/mixed_frontier.md); [total-copy theorem](../science/model.md) · [deterministic joint fidelity](../science/deterministic_return.md) · [access comparison](../science/access_comparison.md); [verification](../verification/README.md).
 
 [Watrous2018]: https://jhwatrous.github.io/TQI.pdf

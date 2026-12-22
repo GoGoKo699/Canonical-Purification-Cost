@@ -101,7 +101,7 @@ W_{n,1}^\dagger W_{n,1}
 Consequently
 
 ```math
-K_{n,1}=\sqrt{\frac{2n}{d+2n-1}}\,W_{n,1}
+K_{n,1}=\sqrt{2n/(d+2n-1)}\,W_{n,1}
 ```
 
 is a contraction. Extend it by zero outside $`R_{n,1}`$ and complete it with failure effect $`I-K_{n,1}^\dagger K_{n,1}`$. Its uniform exact success is $`2n/(d+2n-1)`$. At $`n=1`$, this recovers the [one-pair construction](construction.md#the-case-of-one-specimen-from-each-stream) with success $`2/(d+1)`$.
